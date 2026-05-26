@@ -3,11 +3,11 @@
   <h1>📦 Shafyeh2Export</h1>
   <p><strong>أداة شاملة لتصدير ونسخ ملفات مشروعك بصيغ متعددة داخل VS Code</strong></p>
   <p>
-    <a href="https://marketplace.visualstudio.com/items?itemName=shafyeh.shafyeh2export" target="_blank">
-      <img src="https://img.shields.io/visual-studio-marketplace/v/shafyeh.shafyeh2export?style=for-the-badge&logo=visual-studio-code&label=VS%20Code&color=007ACC" alt="VS Code Marketplace">
+    <a href="https://marketplace.visualstudio.com/items?itemName=mahmoudshafyeah-cell.shafyeh2export" target="_blank">
+      <img src="https://img.shields.io/badge/VS%20Code-Marketplace-007ACC?style=for-the-badge&logo=visual-studio-code" alt="VS Code Marketplace">
     </a>
-    <a href="https://github.com/mahmoudshafyeh/shafyeh2export" target="_blank">
-      <img src="https://img.shields.io/github/stars/mahmoudshafyeh/shafyeh2export?style=for-the-badge&logo=github&color=ffb703" alt="GitHub stars">
+    <a href="https://github.com/mahmoudshafyeah-cell/shafyeh2export" target="_blank">
+      <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub">
     </a>
   </p>
 </div>
