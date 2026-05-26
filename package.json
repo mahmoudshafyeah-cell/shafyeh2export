@@ -1,0 +1,131 @@
+{
+  "name": "shafyeh2export",
+  "displayName": "Shafyeh2Export",
+  "description": "Export project files as TXT, MD, ZIP, copy structure, compute MD5, with ignore rules",
+  "version": "0.0.1",
+  "icon": "media/icon.svg",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:shafyeh2export.explorer"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "shafyeh2export",
+          "title": "Shafyeh2Export",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "shafyeh2export": [
+        {
+          "id": "shafyeh2export.explorer",
+          "name": "Project Files"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "shafyeh2export.exportTxt",
+        "title": "EXP TXT"
+      },
+      {
+        "command": "shafyeh2export.exportMd",
+        "title": "EXP MD"
+      },
+      {
+        "command": "shafyeh2export.exportZip",
+        "title": "Exp ZIP"
+      },
+      {
+        "command": "shafyeh2export.copyAll",
+        "title": "Copy (TXT)"
+      },
+      {
+        "command": "shafyeh2export.copyHtml",
+        "title": "Copy as HTML"
+      },
+      {
+        "command": "shafyeh2export.computeMd5",
+        "title": "Compute MD5"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "shafyeh2export.exportZip",
+          "when": "view == shafyeh2export.explorer",
+          "group": "navigation",
+          "icon": "$(archive)"
+        },
+        {
+          "command": "shafyeh2export.exportTxt",
+          "when": "view == shafyeh2export.explorer",
+          "group": "navigation",
+          "icon": "$(save)"
+        },
+        {
+          "command": "shafyeh2export.exportMd",
+          "when": "view == shafyeh2export.explorer",
+          "group": "navigation",
+          "icon": "$(file-code)"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "shafyeh2export.computeMd5",
+          "when": "view == shafyeh2export.explorer && viewItem == file"
+        }
+      ],
+      "view/item/checkbox": [
+        {
+          "command": "shafyeh2export.toggleCheck",
+          "when": "view == shafyeh2export.explorer"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Shafyeh2Export",
+      "properties": {
+        "shafyeh2export.excludePatterns": {
+          "type": "array",
+          "default": ["**/node_modules/**", "**/.git/**", "**/dist/**", "**/*.log"],
+          "description": "Glob patterns to exclude from export"
+        },
+        "shafyeh2export.useGitignore": {
+          "type": "boolean",
+          "default": true,
+          "description": "Respect .gitignore rules"
+        },
+        "shafyeh2export.customIgnoreFile": {
+          "type": "string",
+          "default": ".shafyehignore",
+          "description": "Custom ignore file name (in project root)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.5",
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.2"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.12",
+    "ignore": "^5.3.0"
+  }
+}
